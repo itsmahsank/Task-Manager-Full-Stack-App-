@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/user.model");
 
-const verify = async (req, res, next) => {
+const verifytoken = async (req, res, next) => {
   try {
     const authHeader = req.header("Authorization") || "";
     const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : null;
@@ -38,4 +38,4 @@ const authorize = (...roles) => {
   };
 };
 
-module.exports = { verify, authorize };
+module.exports = { verifytoken, authorize };

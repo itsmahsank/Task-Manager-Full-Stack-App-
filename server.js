@@ -4,9 +4,9 @@ const cors = require("cors");
 const path = require("path");
 const dotenv = require("dotenv");
 dotenv.config({ path: path.join(__dirname, ".env") });
-const connectDB = require("./db");
-const taskRoutes = require("./routes/task.route");
-const userRoutes = require("./routes/user.route");
+const connectDB = require("./src/db");
+const taskRoutes = require("./src/routes/task.route");
+const userRoutes = require("./src/routes/user.route");
 app.use(express.urlencoded({ extended: true }));
 
 const allowedOrigins = [

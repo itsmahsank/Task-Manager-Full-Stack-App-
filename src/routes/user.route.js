@@ -5,10 +5,10 @@ const {
   login,
   getprofile,
 } = require("../controllers/user.controller");
-const { verify, authorize } = require("../middlewares/auth");
+const { verifytoken, authorize } = require("../middlewares/auth");
 
 router.post("/register", register);
 router.post("/login", login);
-router.get("/profile", verify, getprofile);
+router.get("/profile", verifytoken, getprofile);
 
 module.exports = router;
