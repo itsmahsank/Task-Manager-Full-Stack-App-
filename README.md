@@ -140,14 +140,3 @@ The API returns appropriate HTTP status codes:
 - `404` - Not Found
 - `500` - Internal Server Error
 
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
-
-## License
-
-This project is licensed under the ISC License.

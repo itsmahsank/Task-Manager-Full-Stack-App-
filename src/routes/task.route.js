@@ -1,16 +1,19 @@
+const express = require("express");
+const router = express.Router();
 
-const express= require("express")
-const authorized=require("../middlewares/role.authorize")
-const router= express.Router();
+const {
+  createTask,
+  getTasks,
+  updateTask,
+  deleteTask,
+  getallTasks,
+} = require("../controllers/task.controller");
+const { verify, authorize } = require("../middlewares/auth");
 
-const {createTask,getTasks,updateTask,deleteTask,getallTasks }= require("../controllers/task.controller")
-const protect = require("../middlewares/auth")
+router.post("/", verify, createTask);
+router.get("/all", verify, authorize("admin"), getallTasks);
+router.get("/", verify, getTasks);
+router.put("/:id", verify, authorize("user"), updateTask);
+router.delete("/:id", verify, authorize("user"), deleteTask);
 
-router.post("/", protect, createTask)
-router.get("/all", protect, authorized("admin"), getallTasks)
-router.get("/", protect, getTasks)
-router.put("/:id", protect, updateTask)
-router.delete("/:id", protect, deleteTask)
-
-module.exports= router;
-
+module.exports = router;

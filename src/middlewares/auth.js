@@ -1,17 +1,20 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/user.model");
 
-const protect = async (req, res, next) => {
+const verify = async (req, res, next) => {
   try {
     const authHeader = req.header("Authorization") || "";
     const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : null;
 
     if (!token) {
-      return res.status(401).json({ message: "No token, authorization denied" });
+      return res
+        .status(401)
+        .json({ message: "No token, authorization denied" });
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     const user = await User.findById(decoded.id).select("-password");
+
     if (!user) {
       return res.status(401).json({ message: "User not found for token" });
     }
@@ -24,4 +27,15 @@ const protect = async (req, res, next) => {
   }
 };
 
-module.exports = protect;
+const authorize = (...roles) => {
+  return (req, res, next) => {
+    if (!roles.includes(req.user.role)) {
+      return res
+        .status(403)
+        .json({ message: "Access denied: insufficient permissions" });
+    }
+    next();
+  };
+};
+
+module.exports = { verify, authorize };
